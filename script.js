@@ -1,25 +1,31 @@
+/* =========================================================
+   LISTA DE RECUERDOS
+   - pos: controla el encuadre en el círculo central.
+     Usa "center 20%" o "center 15%" si el rostro queda muy arriba,
+     o "center" si ya está bien centrada.
+   ========================================================= */
 const items = [
-  { url: "imagen1.jpeg",   title: "Una niña muy criticona y buena pal chisme" },
-  { url: "imagen2.jpeg",   title: "Siento cariño por ti de una manera que me parece natural y real." },
-  { url: "imagen3.jpeg",   title: "La de los gustos musicales de marihuano y pa tomar" },
-  { url: "imagen4.jpeg",   title: "Tú has podido y siempre podrás con todo (aunque a ratos hagas cortocircuito)" },
-  { url: "imagen5.jpeg",   title: "Recuerda que si crees que eres difícil de querer, estoy yo que demuestra lo contrario" },
-  { url: "imagen6.jpeg",   title: "Con vos, las conversaciones aburridas no existen." },
-  { url: "imagen7.jpeg",   title: "Hay un cariño tranquilo en ti que siempre quiero cerca." },
-  { url: "imagen8.jpeg",   title: "Me alegra que exista alguien que entiende mi manera de ser" },
-  { url: "imagen9.jpeg",   title: "Estás en mi lista de personas importantes" },
-  { url: "imagen10.jpeg",  title: "Tienes un corazón de oro, nunca dejes de sentir, aunque duela" },
-  { url: "imagen11.jpeg",  title: "Cuando me pasa algo bueno, eres a la primera a quien se lo quiero contar" },
-  { url: "imagen12.jpeg",  title: "Eres mi recordatorio silencioso de que no estoy solo." },
-  { url: "imagen13.jpeg",  title: "Siempre te desearé lo mejor" },
-  { url: "imagen14.jpeg",  title: "Si te sientes mal, sabes que puedes contar conmigo" },
-  { url: "imagen15.jpeg",  title: "Eres la persona a la que le puedo contar de todo y eso vale mucho" },
-  { url: "imagen16.jpeg",  title: "Me gusta tu calidez y tus abrazos 💕" },
-  { url: "imagen17.jpeg",  title: "¿Cómo olvidar lo random que fue conocernos?" },
-  { url: "imagen18.jpeg",  title: "Para algunos una chica sin sentimientos o creída, para mí una niña muy bonita y cálida" },
-  { url: "imagen19.jpeg",  title: "Me gusta escucharte" },
-  { url: "imagen20.jpeg",  title: "Quiero seguir conociéndote más" },
-  { url: "imagen21.jpeg",  title: "Contigo no hay planes malos." }
+  { url: "imagen1.jpeg",   title: "Una niña muy criticona y buena pal chisme", pos: "center 25%" },
+  { url: "imagen2.jpeg",   title: "Siento cariño por ti de una manera que me parece natural y real.", pos: "center 25%" },
+  { url: "imagen3.jpeg",   title: "La de los gustos musicales de marihuano y pa tomar", pos: "center 25%" },
+  { url: "imagen4.jpeg",   title: "Tú has podido y siempre podrás con todo (aunque a ratos hagas cortocircuito)", pos: "center 25%" },
+  { url: "imagen5.jpeg",   title: "Recuerda que si crees que eres difícil de querer, estoy yo que demuestra lo contrario", pos: "center 25%" },
+  { url: "imagen6.jpeg",   title: "Con vos, las conversaciones aburridas no existen.", pos: "center 25%" },
+  { url: "imagen7.jpeg",   title: "Hay un cariño tranquilo en ti que siempre quiero cerca.", pos: "center 25%" },
+  { url: "imagen8.jpeg",   title: "Me alegra que exista alguien que entiende mi manera de ser", pos: "center 25%" },
+  { url: "imagen9.jpeg",   title: "Estás en mi lista de personas importantes", pos: "center 25%" },
+  { url: "imagen10.jpeg",  title: "Tienes un corazón de oro, nunca dejes de sentir, aunque duela", pos: "center 20%" },
+  { url: "imagen11.jpeg",  title: "Cuando me pasa algo bueno, eres a la primera a quien se lo quiero contar", pos: "center 25%" },
+  { url: "imagen12.jpeg",  title: "Eres mi recordatorio silencioso de que no estoy solo.", pos: "center 25%" },
+  { url: "imagen13.jpeg",  title: "Siempre te desearé lo mejor", pos: "center 25%" },
+  { url: "imagen14.jpeg",  title: "Si te sientes mal, sabes que puedes contar conmigo", pos: "center 25%" },
+  { url: "imagen15.jpeg",  title: "Eres la persona a la que le puedo contar de todo y eso vale mucho", pos: "center 25%" },
+  { url: "imagen16.jpeg",  title: "Me gusta tu calidez y tus abrazos 💕", pos: "center 25%" },
+  { url: "imagen17.jpeg",  title: "¿Cómo olvidar lo random que fue conocernos?", pos: "center 25%" },
+  { url: "imagen18.jpeg",  title: "Para algunos una chica sin sentimientos o creída, para mí una niña muy bonita y cálida", pos: "center 25%" },
+  { url: "imagen19.jpeg",  title: "Me gusta escucharte", pos: "center 25%" },
+  { url: "imagen20.jpeg",  title: "Quiero seguir conociéndote más", pos: "center 25%" },
+  { url: "imagen21.jpeg",  title: "Contigo no hay planes malos.", pos: "center 25%" }
 ];
 
 const total = items.length;
@@ -30,8 +36,17 @@ const centerTitle = document.getElementById('centerTitle');
 const centerSub = document.getElementById('centerSub');
 const placeholder = document.getElementById('placeholder');
 
-// Selectores del modal
+// Progreso y carta secreta
+const progressBadge = document.getElementById('progressBadge');
+const openLetterBtn = document.getElementById('openLetterBtn');
+const modalUnlockBanner = document.getElementById('modalUnlockBanner');
+const letterModal = document.getElementById('letterModal');
+const letterClose = document.getElementById('letterClose');
+const letterHeartsBtn = document.getElementById('letterHeartsBtn');
+
+// Selectores del modal de fotos
 const modal = document.getElementById('modal');
+const modalFrame = document.getElementById('modalFrame');
 const modalImg = document.getElementById('modalImg');
 const modalTitle = document.getElementById('modalTitle');
 const modalCounter = document.getElementById('modalCounter');
@@ -45,11 +60,19 @@ const bgMusic = document.getElementById('bgMusic');
 const musicToggle = document.getElementById('musicToggle');
 const musicLabel = document.getElementById('musicLabel');
 
+const STORAGE_VISITED = 'paulita_visited_v1';
+const STORAGE_LETTER_SEEN = 'paulita_letter_seen_v1';
+
 let currentIndex = -1;
+const cardElements = [];
+const visitedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_VISITED) || '[]'));
+let letterAutoShown = localStorage.getItem(STORAGE_LETTER_SEEN) === 'true';
+let pendingLetterReveal = false;
+
 document.documentElement.style.setProperty('--total', total);
 
 /* =========================================
-   1. CIELO ESTRELLADO + ESTRELLAS FUGACES
+1. CIELO ESTRELLADO + ESTRELLAS FUGACES
    ========================================= */
 function initStarfield() {
   const canvas = document.getElementById('starfield');
@@ -141,7 +164,7 @@ function initStarfield() {
 initStarfield();
 
 /* =========================================
-   2. LLUVIA DE CORAZONES AL ABRIR IMAGEN
+2. LLUVIA DE CORAZONES AL ABRIR IMAGEN
    ========================================= */
 function triggerHeartRain(amount = 30) {
   const symbols = ['❤', '💕', '💖', '✨', '💗'];
@@ -175,7 +198,7 @@ function triggerHeartRain(amount = 30) {
 }
 
 /* =========================================
-   3. DESTELLOS SUTILES AL MOVER EL CURSOR
+3. DESTELLOS SUTILES AL MOVER EL CURSOR
    ========================================= */
 let lastSparkle = 0;
 document.addEventListener('mousemove', (e) => {
@@ -192,7 +215,7 @@ document.addEventListener('mousemove', (e) => {
 });
 
 /* =========================================
-   4. MÚSICA DE FONDO Y CONTROL FLOTANTE
+4. MÚSICA DE FONDO Y CONTROL FLOTANTE
    ========================================= */
 function updateMusicUI(isPlaying) {
   if (isPlaying) {
@@ -225,13 +248,81 @@ musicToggle.addEventListener('click', (e) => {
 });
 
 /* =========================================
-   5. CARRUSEL Y MODAL CON NAVEGACIÓN
+5. PROGRESO 21/21 Y CARTA SECRETA
+   ========================================= */
+function updateProgressUI() {
+  const count = visitedSet.size;
+  if (count >= total) {
+    progressBadge.textContent = `¡${total} / ${total} recuerdos descubiertos! ✨`;
+    progressBadge.classList.add('complete');
+    openLetterBtn.classList.add('unlocked');
+    modalUnlockBanner.classList.add('visible');
+  } else {
+    progressBadge.textContent = `${count} / ${total} recuerdos descubiertos`;
+  }
+}
+
+function markAsVisited(index) {
+  const wasComplete = visitedSet.size >= total;
+  if (!visitedSet.has(index)) {
+    visitedSet.add(index);
+    localStorage.setItem(STORAGE_VISITED, JSON.stringify([...visitedSet]));
+    if (cardElements[index]) {
+      cardElements[index].classList.add('visited');
+    }
+  }
+  updateProgressUI();
+
+  // Si acaba de completar el 21 / 21 por primera vez
+  if (!wasComplete && visitedSet.size >= total && !letterAutoShown) {
+    pendingLetterReveal = true;
+  }
+}
+
+function openLetterModal() {
+  pendingLetterReveal = false;
+  letterAutoShown = true;
+  localStorage.setItem(STORAGE_LETTER_SEEN, 'true');
+  modal.classList.remove('open');
+  letterModal.classList.add('open');
+  triggerHeartRain(55);
+}
+
+function closeLetterModal() {
+  letterModal.classList.remove('open');
+}
+
+openLetterBtn.addEventListener('click', () => {
+  initMusic();
+  openLetterModal();
+});
+
+modalUnlockBanner.addEventListener('click', (e) => {
+  e.stopPropagation();
+  openLetterModal();
+});
+
+letterClose.addEventListener('click', closeLetterModal);
+
+letterModal.addEventListener('click', (e) => {
+  if (e.target === letterModal) {
+    closeLetterModal();
+  }
+});
+
+letterHeartsBtn.addEventListener('click', () => {
+  triggerHeartRain(45);
+});
+
+/* =========================================
+6. CARRUSEL, ENCUADRE CENTRAL Y MODAL
    ========================================= */
 function previewItem(index) {
   const data = items[index];
   if (!data) return;
   currentIndex = index;
   centerImg.style.backgroundImage = `url(${data.url})`;
+  centerImg.style.backgroundPosition = data.pos || 'center 25%';
   centerImg.classList.add('active');
   centerTitle.textContent = data.title;
   centerTitle.classList.add('show');
@@ -245,6 +336,8 @@ function openModal(index, heartCount = 32) {
   const itemData = items[currentIndex];
 
   previewItem(currentIndex);
+  markAsVisited(currentIndex);
+
   modalImg.src = itemData.url;
   modalTitle.textContent = itemData.title;
   modalCounter.textContent = `${currentIndex + 1} / ${total}`;
@@ -253,9 +346,21 @@ function openModal(index, heartCount = 32) {
   triggerHeartRain(heartCount);
 }
 
+function closePhotoModal() {
+  modal.classList.remove('open');
+  if (pendingLetterReveal) {
+    setTimeout(() => {
+      openLetterModal();
+    }, 320);
+  }
+}
+
 items.forEach((data, i) => {
   const el = document.createElement('div');
   el.className = 'item';
+  if (visitedSet.has(i)) {
+    el.classList.add('visited');
+  }
   el.style.setProperty('--i', i);
 
   const img = document.createElement('img');
@@ -271,8 +376,12 @@ items.forEach((data, i) => {
     openModal(i, 32);
   });
 
+  cardElements.push(el);
   ring.appendChild(el);
 });
+
+// Inicializar contador al cargar
+updateProgressUI();
 
 center.addEventListener('click', () => {
   initMusic();
@@ -291,20 +400,70 @@ modalNext.addEventListener('click', (e) => {
   openModal(nextIdx, 14);
 });
 
-modalClose.addEventListener('click', () => {
-  modal.classList.remove('open');
-});
+modalClose.addEventListener('click', closePhotoModal);
 
 modal.addEventListener('click', (e) => {
   if (e.target === modal) {
-    modal.classList.remove('open');
+    closePhotoModal();
   }
 });
 
-// Atajos de teclado cuando el modal está abierto
+/* =========================================
+7. DESLIZAR (SWIPE) EN EL MODAL
+   ========================================= */
+let touchStartX = 0;
+let touchStartY = 0;
+let isSwiping = false;
+
+modal.addEventListener('touchstart', (e) => {
+  if (!modal.classList.contains('open') || e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+  isSwiping = true;
+  modalFrame.style.transition = 'none';
+}, { passive: true });
+
+modal.addEventListener('touchmove', (e) => {
+  if (!isSwiping || e.touches.length !== 1) return;
+  const deltaX = e.touches[0].clientX - touchStartX;
+  const deltaY = e.touches[0].clientY - touchStartY;
+
+  if (Math.abs(deltaX) > Math.abs(deltaY)) {
+    const dampedX = deltaX * 0.25;
+    const rotate = deltaX * 0.012;
+    modalFrame.style.transform = `translateX(${dampedX}px) rotate(${rotate}deg)`;
+  }
+}, { passive: true });
+
+modal.addEventListener('touchend', (e) => {
+  if (!isSwiping) return;
+  isSwiping = false;
+  modalFrame.style.transition = 'transform 0.28s ease';
+  modalFrame.style.transform = 'translateX(0) rotate(0deg)';
+
+  const touchEndX = e.changedTouches[0].clientX;
+  const touchEndY = e.changedTouches[0].clientY;
+  const deltaX = touchEndX - touchStartX;
+  const deltaY = touchEndY - touchStartY;
+
+  if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+    if (deltaX < 0) {
+      openModal((currentIndex + 1) % total, 14);
+    } else {
+      openModal((currentIndex - 1 + total) % total, 14);
+    }
+  }
+});
+
+// Atajos de teclado
 document.addEventListener('keydown', (e) => {
+  if (letterModal.classList.contains('open')) {
+    if (e.key === 'Escape') closeLetterModal();
+    return;
+  }
+
   if (!modal.classList.contains('open')) return;
-  if (e.key === 'Escape') modal.classList.remove('open');
+  if (e.key === 'Escape') closePhotoModal();
   if (e.key === 'ArrowRight') openModal((currentIndex + 1) % total, 14);
   if (e.key === 'ArrowLeft') openModal((currentIndex - 1 + total) % total, 14);
 });

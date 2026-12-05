@@ -17,7 +17,15 @@
 
   <div class="heading">
     <h1>Paulita</h1>
-    <p>Pasa el cursor sobre las tarjetas y haz clic para abrir</p>
+    <p class="hint-desktop">Pasa el cursor sobre las tarjetas y haz clic para abrir</p>
+    <p class="hint-mobile">Toca una tarjeta para abrir el recuerdo</p>
+
+    <div class="progress-row">
+      <span class="progress-badge" id="progressBadge">0 / 21 recuerdos descubiertos</span>
+      <button type="button" class="open-letter-btn" id="openLetterBtn">
+        <span>💌 Leer carta secreta</span>
+      </button>
+    </div>
   </div>
 
   <div class="wrapper">
@@ -37,20 +45,57 @@
     </div>
   </div>
 
-  <!-- Modal con navegación -->
-  <div id="modal" class="modal">
+  <!-- Modal con navegación y soporte Swipe -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
     <button class="modal-nav prev" id="modalPrev" aria-label="Anterior">&#10094;</button>
 
     <div class="modal-content">
-      <div class="modal-frame">
+      <div class="modal-frame" id="modalFrame">
         <img id="modalImg" src="" alt="Imagen Completa">
       </div>
       <span class="modal-counter" id="modalCounter">1 / 21</span>
       <h2 id="modalTitle">Título</h2>
+      <p class="swipe-hint">Desliza hacia los lados para cambiar</p>
+
+      <button type="button" class="modal-unlock-banner" id="modalUnlockBanner">
+        ✨ ¡Completaste los 21 recuerdos! Toca aquí para abrir tu carta secreta
+      </button>
     </div>
 
     <button class="modal-nav next" id="modalNext" aria-label="Siguiente">&#10095;</button>
+  </div>
+
+  <!-- Modal de Carta Secreta (desbloqueable al llegar a 21 / 21) -->
+  <div id="letterModal" class="modal letter-modal" role="dialog" aria-modal="true" aria-labelledby="letterHeading">
+    <button class="modal-close" id="letterClose" aria-label="Cerrar carta">&times;</button>
+
+    <article class="letter-card">
+      <span class="letter-badge">21 / 21 &bull; Para Paulita</span>
+      <h2 id="letterHeading" class="letter-title">Si llegaste hasta aquí...</h2>
+
+      <!-- Puedes editar libremente los párrafos de esta carta -->
+      <div class="letter-body">
+        <p>
+          Quise guardar estas 21 fotos y frases en un solo lugar porque, aunque a veces no lo diga
+          en voz alta, valoro muchísimo cada charla, cada risa y la forma tan natural en la que
+          encajamos.
+        </p>
+        <p>
+          Me encanta tu forma de ser: lo sincera que eres, lo fácil que es hablar contigo de cualquier
+          cosa y esa calidez que tienes incluso cuando intentas hacerte la fuerte.
+        </p>
+        <p>
+          Gracias por estar, por escuchar y por hacer que cualquier plan se sienta bien. Ojalá
+          sigamos sumando muchos más recuerdos a esta lista.
+        </p>
+      </div>
+
+      <div class="letter-footer">
+        <span class="letter-sign">Con mucho cariño ✨</span>
+        <button type="button" class="letter-hearts-btn" id="letterHeartsBtn">Enviar más corazones 💕</button>
+      </div>
+    </article>
   </div>
 
   <!-- Control flotante de música -->
