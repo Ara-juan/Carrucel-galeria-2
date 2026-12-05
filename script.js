@@ -7,7 +7,7 @@
 const items = [
   { url: "imagen1.jpeg",   title: "Una niña muy criticona y buena pal chisme", pos: "center 25%" },
   { url: "imagen2.jpeg",   title: "Siento cariño por ti de una manera que me parece natural y real.", pos: "center 25%" },
-  { url: "imagen3.jpeg",   title: "La de los gustos musicales de marihuano y pa tomar", pos: "center 25%" },
+  { url: "imagen3.jpg",   title: "La de los gustos musicales de marihuano y pa tomar", pos: "center 25%" },
   { url: "imagen4.jpeg",   title: "Tú has podido y siempre podrás con todo (aunque a ratos hagas cortocircuito)", pos: "center 25%" },
   { url: "imagen5.jpeg",   title: "Recuerda que si crees que eres difícil de querer, estoy yo que demuestra lo contrario", pos: "center 25%" },
   { url: "imagen6.jpeg",   title: "Con vos, las conversaciones aburridas no existen.", pos: "center 25%" },
